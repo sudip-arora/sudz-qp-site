@@ -2,7 +2,7 @@
 
 The QuietPostcards travel blog. QP-Processor generates most of it; a few files are yours to edit.
 
-**Branches:** `test` is served by GitHub Pages (the QP-Test card in the app); `main` is the production site.
+**Branches:** `test` is served by GitHub Pages and is where **Publish to test** in QP-Processor writes; `main` is the production site.
 
 ## Yours to edit by hand
 - `css/style.css`, `js/main.js`
@@ -12,5 +12,6 @@ The QuietPostcards travel blog. QP-Processor generates most of it; a few files a
 
 ## Written by QP-Processor (do not edit; the next publish overwrites it)
 - `index.html`, `pages/gallery.html`, everything in `destinations/` and `categories/`
+- `.nojekyll`, an empty file that makes GitHub Pages serve the files as they are (without it, Pages shows this README instead of the site).
 - `qp-manifest.json`, the list of files it wrote, so it can remove pages for deleted destinations and categories.
   Files that are not in the list are never touched.
