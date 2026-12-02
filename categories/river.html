@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>river</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="nav scrolled" id="nav">
+    <span></span>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../pages/gallery.html">Gallery</a></li>
+      <li class="nav__has-dropdown">
+        <span class="nav__dropdown-trigger">Destinations <span class="nav__arrow">▾</span></span>
+        <div class="nav__dropdown">
+          <a href="../destinations/france.html">France</a>
+          <div class="nav__dropdown-divider"></div>
+          <a href="../pages/gallery.html" style="color:rgba(255,255,255,.25);font-size:.6rem;">View all →</a>
+        </div>
+      </li>
+      <li><a href="../pages/about.html">About</a></li>
+      <li><a href="../pages/contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero page-hero--tall">
+    <div class="hero__overlay"></div>
+    <div class="page-hero__content">
+      <p class="page-hero__eyebrow">Category</p>
+      <h1 class="page-hero__title">river</h1>
+      <p class="page-hero__overview" id="destDescBanner">River River River River River River River River River River River River River River River River River River River River River River River River</p>
+    </div>
+  </div>
+  <div class="gallery-masonry">
+  </div>
+
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox__close" id="lbClose">✕</button>
+    <button class="lightbox__prev" id="lbPrev">←</button>
+    <img class="lightbox__img" id="lbImg" src="" alt="" />
+    <button class="lightbox__next" id="lbNext">→</button>
+    <div class="lightbox__caption"><span id="lbLoc"></span><p id="lbTitle"></p></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+      </div>
+      <div class="footer__col">
+        <span class="footer__col-title">Destinations</span>
+        <ul>
+          <li><a href="../destinations/france.html">France</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <span class="footer__col-title">Categories</span>
+        <ul>
+          <li><a href="../categories/river.html">river</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <span class="footer__col-title">Pages</span>
+        <ul>
+          <li><a href="../pages/gallery.html">Gallery</a></li>
+          <li><a href="../pages/about.html">About</a></li>
+          <li><a href="../pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
