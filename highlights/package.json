@@ -1,0 +1,17 @@
+{
+  "name": "sudz-highlights-bundle",
+  "version": "1.0.0",
+  "description": "The Highlights page effect of the QP site (D180), adapted from the Codrops Atmospheric Depth Gallery.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "vite build && node scripts/install-into-site.mjs"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1",
+    "vite-plugin-glsl": "^1.5.5"
+  },
+  "dependencies": {
+    "three": "^0.183.0"
+  }
+}
