@@ -33,6 +33,13 @@ These four files are **built output: do not edit them**, change `highlights/src`
 is `{ background, blob1, blob2, accent, lightText }` (`#rrggbb` colours). `main.js` reads it; `src/data/fromPage.js` turns each item into a plane and
 leaves out any item whose image or colours are missing.
 
+## Photo shapes
+
+A plane's height is fixed and its width follows the photo, so a portrait photo always fits the screen. A landscape photo, 16:9 or a panorama would be wider than a
+phone held upright, so `Gallery.planeBaseScale` caps the plane's size so that its width fits the visible width (with room for the sideways offset). Portrait
+photos keep their usual size; wider photos get smaller as they get wider, so a 3:1 panorama on a phone is a thin strip. Tried with 4:3, 16:9, 21:9 and 3:1 photos
+at phone width in a desktop browser, and in a scratch copy on a real phone (the owner's, 2026-12-10).
+
 ## The waiting state
 
 A small inline script in the page head adds `hl-wait` to `<html>` before the first paint (unless the visitor prefers reduced motion). While it is set,

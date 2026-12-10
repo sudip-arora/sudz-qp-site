@@ -124,12 +124,27 @@ class Gallery {
     }
   }
 
-  updatePlaneScale() {
+  /**
+   * The plane's height scale: the usual one, but never so large that a wide photo (landscape, 16:9, a panorama) is wider than the screen. A plane's height is
+   * fixed and its width follows the photo, so a portrait photo always fits and a landscape one does not on a phone held upright (D180, qp-highlights.md).
+   */
+  planeBaseScale(aspectRatio) {
     const isMobileViewport = window.innerWidth <= this.mobileBreakpoint
-    const scale = isMobileViewport ? this.mobilePlaneScale : this.desktopPlaneScale
+    const usual = isMobileViewport ? this.mobilePlaneScale : this.desktopPlaneScale
+    // The camera rests 5 units from a plane (firstPlaneViewOffset in Scroll.js) with a 45 degree vertical field of view, so the visible height there is
+    // 2 * 5 * tan(22.5 deg); the plane geometry is 3 x 3 before scaling.
+    const visibleHeight = 2 * 5 * Math.tan((45 / 2) * (Math.PI / 180))
+    const visibleWidth = visibleHeight * (window.innerWidth / Math.max(1, window.innerHeight))
+    // The planes also sit up to 1 unit left or right of centre (less on a phone), so leave room for that on both sides.
+    const room = visibleWidth - 2 * 1.0 * this.getXSpreadFactor()
+    const fits = (room * 0.94) / (3 * Math.max(aspectRatio, 0.01))
+    return Math.min(usual, fits)
+  }
 
+  updatePlaneScale() {
     this.planes.forEach((plane) => {
       const aspectRatio = plane.userData.aspectRatio || 1
+      const scale = this.planeBaseScale(aspectRatio)
       plane.scale.set(scale * aspectRatio, scale, 1)
     })
   }
@@ -496,8 +511,7 @@ class Gallery {
       plane.rotation.z = 0
 
       const aspectRatio = plane.userData.aspectRatio || 1
-      const baseScale =
-        window.innerWidth <= this.mobileBreakpoint ? this.mobilePlaneScale : this.desktopPlaneScale
+      const baseScale = this.planeBaseScale(aspectRatio)
       const scalePulse = 1 + this.breathScaleAmount * breathInfluence
       plane.scale.x = baseScale * aspectRatio * scalePulse
       plane.scale.y = baseScale * scalePulse
