@@ -49,4 +49,6 @@ async function run() {
   document.body.classList.add('highlights-effect')
 }
 
-void run()
+// The page head sets html.hl-wait (only when motion is allowed) so the plain list does not flash before the effect is ready; every way out of run()
+// (effect running, no WebGL2, no photos, any failure) lifts it, and the page head also lifts it after a few seconds in case this file never arrives.
+void run().finally(() => document.documentElement.classList.remove('hl-wait'))

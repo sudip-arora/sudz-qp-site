@@ -255,3 +255,35 @@ body.highlights-effect {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+
+/* Before the effect is ready the list stays out of the first paint (html.hl-wait is set by a script in the page head when motion is allowed). */
+html.hl-wait .highlights {
+  min-height: 100vh;
+  background: #17140f;
+}
+
+html.hl-wait .highlights__list,
+html.hl-wait .footer {
+  visibility: hidden;
+}
+
+html.hl-wait .highlights::after {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #f4efe6;
+  opacity: 0.6;
+  animation: hl-pulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes hl-pulse {
+  to {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+}

@@ -32,3 +32,11 @@ These four files are **built output: do not edit them**, change `highlights/src`
 `<script type="application/json" id="highlights-data">` holds an array of `{ id, src, width, height, caption, location, month, palette }`, where `palette`
 is `{ background, blob1, blob2, accent, lightText }` (`#rrggbb` colours). `main.js` reads it; `src/data/fromPage.js` turns each item into a plane and
 leaves out any item whose image or colours are missing.
+
+## The waiting state
+
+A small inline script in the page head adds `hl-wait` to `<html>` before the first paint (unless the visitor prefers reduced motion). While it is set,
+`highlights.css` keeps the plain list out of sight and shows a dark screen with a pulsing dot, so the list does not flash while the effect loads.
+`main.js` removes `hl-wait` on every way out (effect running, no WebGL2, no photos, any failure), and the head script removes it after 12 seconds in
+case `highlights.js` never arrives. With no script the class is never set and the list shows. The inline script is written by QP-Processor
+(`SiteHtml.HighlightsHead`); keep the class name and the 12 seconds in step with it.
